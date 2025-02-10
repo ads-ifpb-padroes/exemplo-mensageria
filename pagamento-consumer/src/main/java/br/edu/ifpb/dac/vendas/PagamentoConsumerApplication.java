@@ -1,4 +1,4 @@
-package br.edu.ifpb.dac.pagamento;
+package br.edu.ifpb.dac.vendas;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

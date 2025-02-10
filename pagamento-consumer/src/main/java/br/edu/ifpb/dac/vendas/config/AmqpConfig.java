@@ -1,4 +1,4 @@
-package br.edu.ifpb.dac.pagamento.config;
+package br.edu.ifpb.dac.vendas.config;
 
 import org.springframework.amqp.support.converter.SimpleMessageConverter;
 import org.springframework.context.annotation.Bean;

@@ -1,0 +1,34 @@
+services:
+
+  rabbitmq:
+    image: "rabbitmq:4.0.1-management"
+    container_name: mensageria-rabbitmq
+    ports:
+      - 5672:5672
+      - 15672:15672
+  database-api:
+    image: postgres:16
+    container_name: mensageria-api-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: dac
+    ports:
+      - 15432:5432
+    volumes:
+      - pgdata-api:/var/lib/postgresql/data
+  database-pagamento:
+    image: postgres:16
+    container_name: mensageria-pagamento-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: dac
+    ports:
+      - 15433:5432
+    volumes:
+      - pgdata-pagamento:/var/lib/postgresql/data
+
+volumes:
+  pgdata-api:
+  pgdata-pagamento:

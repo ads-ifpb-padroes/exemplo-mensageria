@@ -1,6 +1,5 @@
-package br.edu.ifpb.dac.pagamento;
+package br.edu.ifpb.dac.vendas.pagamento;
 
-import br.edu.ifpb.dac.vendas.pagamento.VendaRegistradaEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
@@ -9,13 +8,13 @@ import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.stereotype.Component;
 
 @Component
-public class PagamentoConsumer {
+public class PagamentoRequestConsumer {
 
-    private Logger logger = LoggerFactory.getLogger(PagamentoConsumer.class);
+    private Logger logger = LoggerFactory.getLogger(PagamentoRequestConsumer.class);
 
     private final PagamentoService pagamentoService;
 
-    public PagamentoConsumer(PagamentoService pagamentoService) {
+    public PagamentoRequestConsumer(PagamentoService pagamentoService) {
         this.pagamentoService = pagamentoService;
     }
 

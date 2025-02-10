@@ -1,13 +1,13 @@
-package br.edu.ifpb.dac.pagamento;
+package br.edu.ifpb.dac.vendas;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class PagamentoConsumerApplicationTests {
+class VendasApiApplicationTests {
 
-	@Test
-	void contextLoads() {
-	}
+    @Test
+    void contextLoads() {
+    }
 
 }
