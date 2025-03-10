@@ -19,11 +19,11 @@ public class VendaController {
     }
 
     @PostMapping
-    public ResponseEntity<ResultadoVenda> registrarVenda(@RequestBody VendaRequest vendaRequest) {
-        Venda vendaRegistrada = vendaService.registrarVenda(vendaRequest);
-        ResultadoVenda resultadoVenda = new ResultadoVenda(vendaRegistrada.getId(), LocalDateTime.now(),
+    public ResponseEntity<VendaResponseDTO> registrarVenda(@RequestBody VendaRequestDTO vendaRequestDTO) {
+        Venda vendaRegistrada = vendaService.registrarVenda(vendaRequestDTO);
+        VendaResponseDTO vendaResponseDTO = new VendaResponseDTO(vendaRegistrada.getId(), LocalDateTime.now(),
                 "Venda registrada com sucesso", vendaRegistrada.getCliente(), vendaRegistrada.getProdutos());
-        return ResponseEntity.ok(resultadoVenda);
+        return ResponseEntity.ok(vendaResponseDTO);
     }
 
 }

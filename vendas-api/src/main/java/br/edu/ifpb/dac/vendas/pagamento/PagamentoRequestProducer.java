@@ -18,8 +18,13 @@ public class PagamentoRequestProducer {
 
     public void registrarVendaParaPagamento(Venda venda) {
         logger.info("Enviando mensagem para o pagamento: {}", venda);
-        VendaRegistradaEvent vendaRegistradaEvent = new VendaRegistradaEvent(venda.getId(), venda.getCliente().getId(), venda.getValorTotal());
-        amqpTemplate.convertAndSend(PagamentoAmqp.REQUEST_EXCHANGE.getValue(), PagamentoAmqp.REQUEST_QUEUE_ROUTING_KEY.getValue(), vendaRegistradaEvent);
+        VendaRegistradaEvent vendaRegistradaEvent =
+                new VendaRegistradaEvent(venda.getId(), venda.getCliente().getId(), venda.getValorTotal());
+        amqpTemplate.convertAndSend(
+                PagamentoAmqp.REQUEST_EXCHANGE.getValue(),
+                PagamentoAmqp.REQUEST_QUEUE_ROUTING_KEY.getValue(),
+                vendaRegistradaEvent
+        );
     }
 
 }

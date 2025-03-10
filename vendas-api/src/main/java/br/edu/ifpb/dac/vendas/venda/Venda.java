@@ -38,7 +38,7 @@ public class Venda implements Serializable {
     private List<Produto> produtos = new LinkedList<>();
 
     @Enumerated(EnumType.STRING)
-    private StatusPagamentoVenda statusPagamentoVenda;
+    private StatusPagamentoVenda statusPagamentoVenda = StatusPagamentoVenda.PENDENTE;
 
     public Venda() {
     }

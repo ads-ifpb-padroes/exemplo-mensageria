@@ -5,7 +5,7 @@ import br.edu.ifpb.dac.vendas.produto.Produto;
 
 import java.util.List;
 
-public record VendaRequest(Long idCliente, List<Long> produtos) {
+public record VendaRequestDTO(Long idCliente, List<Long> produtos) {
 
     public Venda toVenda() {
         Venda venda = new Venda();

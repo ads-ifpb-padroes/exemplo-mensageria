@@ -37,13 +37,15 @@ public class VendaService {
         return optionalVenda.get();
     }
 
-    public Venda registrarVenda(VendaRequest vendaRequest) {
-        Cliente cliente = clienteRepository.findById(vendaRequest.idCliente()).orElseThrow(() -> new RuntimeException("Cliente não encontrado"));
-        List<Produto> produtos = produtoRepository.findAllByIdIn(vendaRequest.produtos());
-        Venda novaVenda = new Venda();
+    public Venda registrarVenda(VendaRequestDTO vendaRequestDTO) {
+        Cliente cliente = clienteRepository.findById(vendaRequestDTO.idCliente()).orElseThrow(() -> new RuntimeException("Cliente não encontrado"));
+        List<Produto> produtos = produtoRepository.findAllByIdIn(vendaRequestDTO.produtos());
+        if (produtos.isEmpty()) {
+            throw new RuntimeException("Não há produtos com os IDs informados.");
+        }
+        Venda novaVenda = vendaRequestDTO.toVenda();
         novaVenda.setCliente(cliente);
-        novaVenda.getProdutos().addAll(produtos);
-        novaVenda.setStatusPagamentoVenda(StatusPagamentoVenda.PENDENTE);
+        novaVenda.setProdutos(produtos);
         vendaRepository.saveAndFlush(novaVenda);
         pagamentoRequestProducer.registrarVendaParaPagamento(novaVenda);
         return novaVenda;
