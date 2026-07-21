@@ -31,7 +31,6 @@ public class PagamentoService {
         pagamentoRepository.save(pagamento);
 //        eventProducer.registrarSucessoPagamento(new PagamentoSucessoEvent(vendaRegistradaEvent.idVenda()));
         eventProducer.registrarErroPagamento(new PagamentoErroEvent(vendaRegistradaEvent.idVenda(), "Pagamento não foi concluído para a venda"));
-
     }
 
 }

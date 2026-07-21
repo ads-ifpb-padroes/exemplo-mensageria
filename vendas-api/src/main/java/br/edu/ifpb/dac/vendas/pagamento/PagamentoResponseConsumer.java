@@ -20,12 +20,14 @@ public class PagamentoResponseConsumer {
 
     @RabbitListener(queues = {"pagamento-response-sucesso-queue"})
     public void processarPagamentoSucesso(@Payload Message<PagamentoSucessoEvent> evento) {
+        logger.info("Recebendo pagamento com sucesso");
         PagamentoSucessoEvent payload = evento.getPayload();
         vendaService.confirmarVenda(payload.idVenda());
     }
 
     @RabbitListener(queues = {"pagamento-response-erro-queue"})
     public void processarPagamentoErro(@Payload Message<PagamentoErroEvent> evento) {
+        logger.info("Recebendo pagamento com erro");
         PagamentoErroEvent payload = evento.getPayload();
         logger.error("Pagamento não aprovado: {}" + payload.mensagem());
         vendaService.cancelarVenda(payload.idVenda());
